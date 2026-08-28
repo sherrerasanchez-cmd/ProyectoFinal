@@ -1,12 +1,23 @@
 {% extends 'todo/layout.html' %}
 
 {% block content %}
-
-<form method="post">
-    {% csrf_token %}
-    {{ form }}
-    <button>Agregar tareas</button>
-
-</form>
-
+<div class="row justify-content-center my-4">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm border-0 p-4">
+            <h3 class="mb-4 text-center fw-bold">Agregar Tarea</h3>
+            
+            <form method="POST">
+                {% csrf_token %}
+                <div class="mb-3">
+                    {{ form.as_p }}
+                </div>
+                
+                <div class="d-flex justify-content-end gap-2 mt-4">
+                    <a href="{% url 'home' %}" class="btn btn-outline-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-success px-4">Guardar Tarea</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 {% endblock %}

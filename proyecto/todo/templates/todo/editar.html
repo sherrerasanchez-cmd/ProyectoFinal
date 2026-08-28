@@ -1,12 +1,17 @@
 {% extends 'todo/layout.html' %}
 
 {% block content %}
-
-<form method="post">
-    {% csrf_token %}
-    {{ form }}
-    <button>Editar</button>
-
-</form>
-
+<div class="row justify-content-center my-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm p-4">
+            <h3 class="mb-3">Formulario de Tarea</h3>
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-primary">Guardar</button>
+                <a href="{% url 'home' %}" class="btn btn-secondary ms-2">Cancelar</a>
+            </form>
+        </div>
+    </div>
+</div>
 {% endblock %}
